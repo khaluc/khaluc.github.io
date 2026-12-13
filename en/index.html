@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Nguyễn Khả Lực’s portfolio of edge AI, computer vision and multilingual retrieval systems."><title>Nguyễn Khả Lực · Home</title>
+    <script>try {if (localStorage.getItem('blue-theme')==='dark') document.documentElement.classList.add('dark')} catch {}</script>
+    <link rel="alternate" hreflang="vi" href="../index.html"><link rel="icon" href="../assets/whale.png"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/blue-fonts.css"><link rel="stylesheet" href="../style.css?v=c7709ab6fa"></head>
+    <body><header><div class="mast"><a class="studio-mark" href="#index">KHẢ LỰC / STUDIO</a><nav aria-label="Main navigation"><a href="#index">Home</a><a href="#about">About me</a><a href="#news">News</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#honors">Awards</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><div class="tools"><a href="../index.html" hreflang="vi">Tiếng Việt</a><button class="theme-switch" aria-pressed="false">Dark</button></div></div></header>
+    <div class="academic-layout" id="journal"><aside class="identity" aria-labelledby="profile-heading"><h2 class="studio-label" id="profile-heading">Profile (Contact)</h2>
+    <img class="avatar" width="400" height="400" src="../assets/github-avatar.jpg" alt="Khả Lực’s avatar">
+    <div class="studio-contact"><a href="mailto:nkluc.email@gmail.com">nkluc.email@gmail.com</a><a href="https://github.com/khaluc">GitHub / khaluc</a></div>
+    <p class="studio-bio">I’m Nguyễn Khả Lực (Blue), an IT undergraduate at Vietnam Aerospace University. My interests include edge AI, computer vision, information retrieval and applications of large language models. I independently developed AquaPulse to monitor urban waterways, from detecting visual signs in field photos to locating hotspots on a map. I’m seeking an AI engineering internship to deploy and optimize models in production.</p><a class="studio-foot" href="#contact">Contact</a></aside>
+    <main><section class="profile-section" id="index"><h1 class="studio-label">Work (Selections)</h1><figure class="gallery-print"><a href="#AquaPulse" aria-label="AquaPulse"><img src="../assets/aquapulse-field-survey.webp" width="1600" height="841" alt="" loading="eager"></a>
+        <figcaption><a href="#AquaPulse">AquaPulse</a><p>Monitoring urban waterways</p><small>Computer vision · Edge AI · 09–11 / 2026</small></figcaption></figure><figure class="gallery-print"><a href="#MedFusion-X-" aria-label="MedFusion-X"><img src="../assets/medfusion-medical-search.webp" width="1600" height="841" alt="" loading="lazy"></a>
+        <figcaption><a href="#MedFusion-X-">MedFusion-X</a><p>Finding medical evidence across three languages</p><small>Information retrieval · NLP · 10–11 / 2026</small></figcaption></figure><figure class="gallery-print"><a href="#IoTAI" aria-label="IoTAI"><img src="../assets/iotai-street-station.webp" width="1600" height="841" alt="" loading="lazy"></a>
+        <figcaption><a href="#IoTAI">IoTAI</a><p>Air quality and flood risk in Ho Chi Minh City</p><small>IoT · Machine learning · 12 / 2024 – 03 / 2025</small></figcaption></figure></section>
+    <section class="profile-section" id="about"><h2>Research interests</h2><ol>
+    <li><strong>Computer vision and edge AI.</strong> Recognizing environmental signs in field images and reducing CPU inference latency.</li>
+    <li><strong>Multilingual retrieval.</strong> Retrieving evidence for Vietnamese medical questions across Vietnamese, English and Chinese sources.</li>
+    <li><strong>Language model applications.</strong> Extracting environmental parameters from text and tables in technical reports.</li></ol></section>
+    <section class="profile-section" id="news"><h2>News</h2><ul class="research-news"><li><time>2026</time><span>AquaPulse placed second overall at ForgeHacks Online.</span></li><li><time>2026</time><span>MedFusion-X finished in the Top 22 at ROAD TO AI Stage 3.</span></li></ul></section>
+    <section class="profile-section" id="projects"><h2>Selected research and open-source projects</h2><article class="project-row" id="AquaPulse">
+        <figure><a class="project-visual diagram" href="../assets/figure-aquapulse-en.svg" aria-label="Enlarge diagram · AquaPulse"><img src="../assets/figure-aquapulse-en.svg" alt="System diagram · AquaPulse" loading="lazy"><span class="project-type">ForgeHacks 2026</span></a>
+        <figcaption><a class="diagram" href="../assets/figure-aquapulse-en.svg">Enlarge diagram</a></figcaption></figure>
+        <div class="project-copy"><h3><a href="https://github.com/khaluc/AquaPulse">AquaPulse — Monitoring urban waterways</a></h3>
+        <p class="project-byline">Computer vision · Edge AI · 09–11 / 2026</p>
+        <ul><li>I built AquaPulse independently to combine field photos with observation locations and identify waterway segments that need inspection.</li><li>35 segments on 8 waterways · 0.789 container detection F1 · 30.6% lower CPU latency</li></ul>
+        <details class="method"><summary>How the system works</summary><p><strong>Visual recognition.</strong> I fine-tuned YOLO11n for 45 epochs to detect containers and YOLO11s-seg for 200 epochs to segment water. The detector achieved 0.789 F1 and 0.783 mAP50 on 167 test images.</p><p><strong>From photos to hotspots.</strong> Kimi K3 describes visible signs in field photos. The backend scores risk and uses DBSCAN in PostGIS to cluster nearby observations into hotspots.</p><p><strong>Inference and deployment.</strong> ONNX graph optimization reduced median latency from 178.9 to 124.2 ms on an i7-13620H using four threads and 60 runs per setting. FastAPI, PostgreSQL/PostGIS and Caddy run on Amazon EC2 with Docker Compose, persistent storage and automatic HTTPS renewal.</p></details></div></article><article class="project-row" id="MedFusion-X-">
+        <figure><a class="project-visual diagram" href="../assets/figure-medfusion-en.svg" aria-label="Enlarge diagram · MedFusion-X"><img src="../assets/figure-medfusion-en.svg" alt="System diagram · MedFusion-X" loading="lazy"><span class="project-type">ViBioMIR 2026</span></a>
+        <figcaption><a class="diagram" href="../assets/figure-medfusion-en.svg">Enlarge diagram</a></figcaption></figure>
+        <div class="project-copy"><h3><a href="https://github.com/khaluc/MedFusion-X-">MedFusion-X — Finding medical evidence across three languages</a></h3>
+        <p class="project-byline">Information retrieval · NLP · 10–11 / 2026</p>
+        <ul><li>MedFusion-X retrieves evidence for 1,200 Vietnamese medical queries from a benchmark catalog of 1,220,598 source entries.</li><li>1,036,819 corpus documents · 3,533,086 indexed passages · 0.2553 reported F2</li></ul>
+        <details class="method"><summary>How the system works</summary><p><strong>Corpus construction.</strong> I built a pipeline to crawl, clean, segment and index documents within limited compute resources.</p><p><strong>Lexical and semantic retrieval.</strong> Qwen3.5-9B uses a medical glossary to translate queries into English and Simplified Chinese for BM25. Qwen3-Embedding and BGE-M3 use the original Vietnamese query for dense retrieval.</p><p><strong>Ranking and evaluation.</strong> Reciprocal Rank Fusion merges candidate lists. A cross-encoder reranks candidates against the original query. Corpus expansion and retrieval experiments raised the reported F2 from 0.0650 to 0.2553 (3.93×).</p></details></div></article><article class="project-row" id="IoTAI">
+        <figure><a class="project-visual diagram" href="../assets/figure-iotai-en.svg" aria-label="Enlarge diagram · IoTAI"><img src="../assets/figure-iotai-en.svg" alt="System diagram · IoTAI" loading="lazy"><span class="project-type">IoT · ML</span></a>
+        <figcaption><a class="diagram" href="../assets/figure-iotai-en.svg">Enlarge diagram</a></figcaption></figure>
+        <div class="project-copy"><h3><a href="https://github.com/khaluc/IoTAI-AirPollution-and-Flood-HCM">IoTAI — Air quality and flood risk in Ho Chi Minh City</a></h3>
+        <p class="project-byline">IoT · Machine learning · 12 / 2024 – 03 / 2025</p>
+        <ul><li>IoTAI pairs an environmental sensor station with two machine learning tasks: estimating air quality and forecasting rainfall to map flood risk.</li><li>0.82 AQI estimation R² · 89% rain prediction accuracy · 1 h forecast horizon</li></ul>
+        <details class="method"><summary>How the system works</summary><p><strong>Sensor station.</strong> An ESP32 collects PM1.0, PM2.5, PM10, temperature, humidity and gas sensor readings. The station streams observations to ThingSpeak.</p><p><strong>Two model outputs.</strong> A Random Forest regressor estimates AQI with R² = 0.82. A separate classifier predicts rain one hour ahead with 89% accuracy on 2,213 held-out samples. Rain forecasts support flood risk mapping.</p></details></div></article></section>
+    <section id="experience"><h2>Experience</h2><div class="case-meta">03–08 / 2026</div><h3>AI Developer Intern</h3><p>Green Environmental Construction and Consultancy Service COM · Vietnam</p>
+    <ul><li>Used OCR to read scanned PDFs and LLMs to extract environmental parameters from Word and PDF reports and map them to wastewater discharge forms.</li>
+    <li>Automated data validation and Excel document processing to reduce manual entry.</li>
+    <li>Designed an AI agent to collect and analyze company information and prioritize prospective environmental consulting clients.</li></ul><p class="subtle">Python · Django · LLMs · OCR · LangChain · Pandas · PostgreSQL · Docker</p></section>
+    <section id="education"><h2>Education</h2><h3>Vietnam Aerospace University</h3><p>BSc in Information Technology · Expected graduation in January 2027.</p><p>GPA 3.12/4.0. Academic scholarships in semesters 6 and 7. English B2 (VSTEP-based assessment).</p></section>
+    <section id="honors"><h2>Awards</h2><ul class="honor-list"><li><b>2nd place overall</b><span>ForgeHacks Online 2026</span></li><li><b>Top 22</b><span>ROAD TO AI Stage 3</span></li><li><b>Top 30</b><span>MoMo Tech Day 2026</span></li><li><b>Top 100</b><span>IEEE OneAquaHealth Global Hackathon 2026</span></li></ul></section>
+    <section id="skills"><h2>Skills</h2><dl class="skills"><dt>Programming</dt><dd>Python, C/C++, SQL, MATLAB</dd><dt>Methods</dt><dd>Deep learning, computer vision, object detection, information retrieval, neural reranking, RAG</dd><dt>Models and libraries</dt><dd>PyTorch, Hugging Face, YOLO, Qwen3-Embedding, BGE-M3</dd><dt>Infrastructure and data</dt><dd>Git, Docker, AWS, PostgreSQL, Cloudflare R2, web crawling, vector indexing</dd></dl></section>
+    <section class="profile-section" id="contact"><h2>Contact</h2><p><a href="mailto:nkluc.email@gmail.com">nkluc.email@gmail.com</a> · <a href="tel:+84347022864">+84 347 022 864</a></p><p><a href="https://www.linkedin.com/in/nguy%E1%BB%85n-kh%E1%BA%A3-l%E1%BB%B1c-6ab721338">LinkedIn</a> · <a href="https://github.com/khaluc">GitHub</a> · <a href="../assets/nguyen-kha-luc-cv.pdf" download>Download CV (PDF)</a></p></section></main>
+    <aside class="sidebar" id="cv" tabindex="0" aria-labelledby="archive-heading"><h2 id="archive-heading">CV (Archive)</h2><div class="archive-space" aria-hidden="true"></div>
+    <dl class="archive-list"><div class="archive-row"><dt>Education</dt><dd><span>Vietnam Aerospace University</span><span class="archive-detail">BSc in Information Technology</span><span>Expected Jan 2027 · GPA 3.12/4.0</span></dd></div><div class="archive-row"><dt>Experience</dt><dd><span>AI Developer Intern</span><span class="archive-detail">Green Environmental Construction and Consultancy Service COM</span><span>03–08 / 2026</span></dd></div><div class="archive-row"><dt>Projects</dt><dd><span><a href="#AquaPulse">AquaPulse</a></span><span class="archive-detail">Monitoring urban waterways</span><span>09–11 / 2026</span></dd><dd><span><a href="#MedFusion-X-">MedFusion-X</a></span><span class="archive-detail">Finding medical evidence across three languages</span><span>10–11 / 2026</span></dd><dd><span><a href="#IoTAI">IoTAI</a></span><span class="archive-detail">Air quality and flood risk in Ho Chi Minh City</span><span>12 / 2024 – 03 / 2025</span></dd></div><div class="archive-row"><dt>Awards</dt><dd><span>2nd place overall</span><span class="archive-detail">ForgeHacks Online 2026</span><span>2026</span></dd><dd><span>Top 22</span><span class="archive-detail">ROAD TO AI Stage 3</span><span>2026</span></dd><dd><span>Top 30</span><span class="archive-detail">MoMo Tech Day 2026</span><span>2026</span></dd><dd><span>Top 100</span><span class="archive-detail">IEEE OneAquaHealth Global Hackathon 2026</span><span>2026</span></dd><dd><span>Academic scholarship</span><span class="archive-detail">Semesters 6 and 7</span><span></span></dd></div><div class="archive-row"><dt>Skills</dt><dd><span>Programming</span><span class="archive-detail">Python, C/C++, SQL, MATLAB</span><span></span></dd><dd><span>Methods</span><span class="archive-detail">Deep learning, computer vision, object detection, information retrieval, neural reranking, RAG</span><span></span></dd><dd><span>Models and libraries</span><span class="archive-detail">PyTorch, Hugging Face, YOLO, Qwen3-Embedding, BGE-M3</span><span></span></dd><dd><span>Infrastructure and data</span><span class="archive-detail">Git, Docker, AWS, PostgreSQL, Cloudflare R2, web crawling, vector indexing</span><span></span></dd></div><div class="archive-row"><dt>Languages</dt><dd><span>English</span><span class="archive-detail">B2 · VSTEP</span><span></span></dd></div></dl><div class="archive-end"><a href="../assets/nguyen-kha-luc-cv.pdf" target="_blank" rel="noopener">Read CV (PDF, English)</a><p>Last updated <time datetime="2026-12">2026.12</time></p></div></aside></div>
+    <dialog class="figure-viewer" aria-label="System diagram viewer"><div class="viewer-tools"><strong></strong><button class="zoom" type="button" aria-pressed="false">Zoom in</button><button class="close" type="button">Close</button></div><div class="viewer-scroll"><img alt=""></div></dialog>
+    <svg class="bowl-pup" viewBox="0 0 230 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lacquer" x1="0" y1="0.2" x2="1" y2="0.7" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ff7452"/><stop offset=".28" stop-color="#d84a2f"/><stop offset=".61" stop-color="#bb3c26"/><stop offset="1" stop-color="#8c291c"/>
+    </linearGradient>
+    <radialGradient id="blush"><stop stop-color="#fa9b9f"/><stop offset="1" stop-color="#ffc0be" stop-opacity="0"/></radialGradient>
+    <path id="bowl-shell" d="M15 98 C17 153 49 194 111 197 C172 200 211 160 216 96 C180 116 50 118 15 98Z"/>
+    <clipPath id="inside-bowl"><use href="#bowl-shell"/></clipPath>
+  </defs>
+  <g stroke="#573126" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="115" cy="215" rx="69" ry="12" fill="#f4a052" opacity=".72" stroke="none"/>
+    <path d="M73 187 L75 207 C79 218 153 218 156 205 L158 187Z" fill="#89351e"/>
+    <use href="#bowl-shell" fill="url(#lacquer)"/>
+    <g clip-path="url(#inside-bowl)" fill="none" stroke="#8b301f" stroke-width="2.8" opacity=".46">
+      <path d="M11 153 Q45 125 52 108 M12 165 Q56 129 61 108 M28 175 Q56 153 79 114 M39 181 Q71 155 89 116 M69 194 Q62 177 88 143 Q105 122 107 110 M81 202 Q65 180 99 147"/>
+      <path d="M154 106 C153 132 111 170 105 159 Q99 151 125 125 M147 110 C140 128 121 149 119 144 M168 112 C168 129 144 142 131 159 Q104 192 121 202 M177 109 Q173 127 157 139 M185 119 C172 145 144 155 140 177 Q136 191 145 195 M193 135 Q163 157 157 177 M205 142 Q183 157 177 176"/>
+      <path d="M45 177 Q43 165 59 148 M91 188 Q86 178 94 169 M188 159 Q171 172 174 180"/>
+    </g>
+    <ellipse cx="115" cy="96" rx="101" ry="27" fill="#873320"/>
+    <path d="M38 106 Q41 83 55 68 Q71 47 117 51 Q169 56 189 105 Q157 122 93 119 Q62 119 38 106Z" fill="#fffdf8"/>
+    <g class="pup-head">
+      <path d="M56 68 Q62 79 57 92 M173 65 Q178 76 173 85" fill="none"/>
+      <path d="M45 76 Q52 51 56 44 Q42 60 34 54 Q28 47 38 41 Q52 33 63 26 C84 8 115 8 137 14 Q155 18 171 30 Q180 33 192 36 Q201 39 195 47 Q189 56 173 54 Q181 68 178 81 C175 107 154 117 112 117 Q58 117 45 99Z" fill="#fffdfb"/>
+      <path d="M55 44 Q51 51 47 55 M172 42 Q178 49 182 51" fill="none" stroke-width="3"/>
+      <g class="pup-face" fill="#573126" stroke="none">
+        <ellipse cx="80" cy="61" rx="14" ry="11" fill="url(#blush)"/>
+        <ellipse cx="146" cy="57" rx="14" ry="11" fill="url(#blush)"/>
+        <ellipse cx="90" cy="45" rx="6.1" ry="2.8" transform="rotate(-13 90 45)"/>
+        <ellipse cx="140" cy="40" rx="6.2" ry="2.8" transform="rotate(10 140 40)"/>
+        <ellipse cx="113" cy="51" rx="8.4" ry="5.4" transform="rotate(-5 113 51)"/>
+        <path d="M92 62 Q101 72 113 60 Q122 69 132 58" fill="none" stroke="#573126" stroke-width="4.2"/>
+        <path d="M109 82 Q120 88 130 80 Q123 94 109 85Z"/>
+      </g>
+    </g>
+    <path d="M36 103 Q40 94 44 89 M42 100 Q39 122 48 125 Q51 128 54 120 Q57 133 63 126 Q65 124 66 119 Q70 128 75 119 L78 111" fill="#fffdf9"/>
+    <path d="M141 109 Q143 125 149 127 Q153 129 155 122 Q160 134 166 125 L168 118 Q175 126 179 115 L181 106" fill="#fffdf9"/>
+  </g>
+</svg>
+<svg class="blue-whale" viewBox="-40 -180 1616 1320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="shallow-water" x2=".85" y2="1">
+      <stop stop-color="#93ddf1"/><stop offset=".57" stop-color="#abeced"/><stop offset="1" stop-color="#81c5e5"/>
+    </linearGradient>
+    <radialGradient id="face-feather">
+      <stop offset=".76" stop-color="white"/><stop offset="1" stop-color="black"/>
+    </radialGradient>
+    <mask id="face-patch" maskUnits="userSpaceOnUse" x="110" y="580" width="460" height="305">
+      <ellipse cx="332" cy="736" rx="217" ry="144" fill="url(#face-feather)"/>
+    </mask>
+    <image id="whale-illustration" href="../assets/puddle-whale.webp" width="1536" height="1024"/>
+  </defs>
+  <path d="M37 991 C19 946 131 913 259 916 C348 915 403 866 569 879 C722 891 773 871 913 883 C1061 887 1064 920 1219 919 C1355 914 1519 950 1514 989 C1512 1024 1447 1030 1378 1038 C1310 1049 1291 1084 1107 1089 C926 1096 871 1076 713 1098 C516 1125 416 1097 335 1077 C244 1055 72 1068 37 991Z" fill="url(#shallow-water)" stroke="#75b7cd" stroke-width="10"/>
+  <g fill="none" stroke="#e4fcff" stroke-linecap="round">
+    <path d="M128 998 Q181 1021 255 1020 M952 1061 Q1053 1068 1136 1050 M1305 985 Q1361 992 1402 978" stroke-width="14"/>
+    <ellipse class="landing-ring" cx="750" cy="987" rx="547" ry="76" stroke-width="14" opacity="0"/>
+  </g>
+  <g class="whale-hop">
+    <g class="whale-breath">
+      <g class="whale-turn">
+        <use href="#whale-illustration"/>
+        <g mask="url(#face-patch)"><use class="whale-face" href="#whale-illustration"/></g>
+      </g>
+    </g>
+  </g>
+</svg>
+<script src="../app.js"></script></body></html>
