@@ -283,7 +283,8 @@ main .studio-label { margin-bottom:2.4em; color:var(--muted); }
 .studio-foot { margin-top:auto; text-transform:uppercase; }
 .gallery-print { margin:0 0 1.9em; padding-bottom:1.9em; border-bottom:1px solid var(--line); }
 .gallery-print > a,.gallery-print img { display:block; width:100%; }
-.gallery-print img { height:auto; aspect-ratio:1.9; object-fit:cover; }
+.gallery-print img { height:auto; border:1px solid var(--line); }
+.gallery-print .diagram { cursor:zoom-in; }
 .gallery-print figcaption { margin-top:.9em; color:var(--muted); font-size:clamp(13px,.83vw,16px); }
 .gallery-print figcaption a { color:var(--ink); font-size:1.18em; text-decoration:none; }
 .gallery-print figcaption a:hover { text-decoration:underline; }

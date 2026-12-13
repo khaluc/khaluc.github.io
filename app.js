@@ -110,7 +110,7 @@ document.querySelectorAll('.diagram').forEach(link => link.addEventListener('cli
   event.preventDefault();
   largeImage.src = link.href;
   largeImage.alt = link.closest('figure').querySelector('img').alt;
-  viewer.querySelector('strong').textContent = link.closest('article').querySelector('h3').textContent;
+  viewer.querySelector('strong').textContent = link.dataset.project || link.closest('article').querySelector('h3').textContent;
   setZoom(false);
   viewer.showModal();
   viewer.querySelector('.close').focus();
