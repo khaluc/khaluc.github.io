@@ -105,10 +105,22 @@ function setZoom(on) {
   zoom.setAttribute('aria-pressed', String(on));
   zoom.textContent = english ? (on ? 'Fit to width' : 'Zoom in') : (on ? 'Vừa khung' : 'Phóng to');
 }
+const flowSelect = viewer.querySelector('select');
+flowSelect.addEventListener('change', () => {
+  const diagramUrl = new URL(largeImage.src);
+  diagramUrl.hash = flowSelect.value;
+  largeImage.src = diagramUrl.href;
+});
 document.querySelectorAll('.diagram').forEach(link => link.addEventListener('click', event => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !viewer.showModal) return;
   event.preventDefault();
   largeImage.src = link.href;
+  flowSelect.length = 1;
+  flowSelect.hidden = !link.dataset.flows;
+  for (const [code, label] of Object.entries(JSON.parse(link.dataset.flows || '{}'))) {
+    flowSelect.add(new Option(code + ' · ' + label, 'flow-' + code));
+  }
+  flowSelect.value = '';
   largeImage.alt = link.closest('figure').querySelector('img').alt;
   viewer.querySelector('strong').textContent = link.dataset.project || link.closest('article').querySelector('h3').textContent;
   setZoom(false);

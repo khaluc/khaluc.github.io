@@ -306,11 +306,12 @@ main .studio-label { margin-bottom:2.4em; color:var(--muted); }
 
 .figure-viewer {max-width:96vw;width:1120px;padding:0;background:var(--page);color:var(--ink);border:1px solid var(--line)}
 .figure-viewer::backdrop {background:#101915c7}
-.viewer-tools {display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.viewer-tools {display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.viewer-tools select {max-width:100%;padding:.35em;font:inherit;color:var(--ink);background:var(--page);border:1px solid var(--line)}
 .viewer-tools strong {margin-right:auto}
 .viewer-scroll {overflow:auto;max-height:76dvh}
 .viewer-scroll img {display:block;width:100%;height:auto}
-.viewer-scroll img.enlarged {width:max(150%,980px);max-width:none}
+.viewer-scroll img.enlarged {width:max(160%,1414px);max-width:none}
 
 .studio-contact {align-content:start}
 .project-row figcaption {margin-top:.5em}
